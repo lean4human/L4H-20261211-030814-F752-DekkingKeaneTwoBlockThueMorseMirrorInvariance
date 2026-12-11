@@ -24,6 +24,30 @@
           "value": "这个猜想考察交换两种字母后，以两个零开头的不动点的全部有限因子构成的语言是否保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two recurrence equations at pair index zero agree with the seed, and the third determines the next letter. The empty word occurs trivially and is its own complement, so allowing length zero leaves the conjecture unchanged.",
+        "correspondence": {
+          "conclusion": "Every occurring finite word has a letterwise complemented word of the same length with a contiguous occurrence somewhere in the same sequence. The new occurrence may depend on the word.",
+          "correspondence": "Each recurrence is the corresponding output coordinate of the substitution table. Each finite-word index is a natural offset below the length. The occurrence quantifier expresses language membership and Boolean negation implements letter exchange. The universal original-start formulation follows by choosing the interval word and substituting its occurrence equalities.",
+          "definitions": "The alphabet is binary, encoded by Boolean values. The substitution takes consecutive pairs in the infinite word, and the language consists of all its finite contiguous factors. The mirror operation exchanges each letter with the other binary letter at the same position.",
+          "hypotheses": "The sequence is indexed by the nonnegative integers, starts with two zeros, and satisfies the three recurrences at every natural pair index. The finite word must occur in that sequence.",
+          "reviewer": "site-review-F4WfB5XHR25KlpwCbqulLLn8KaDVtur-BpLvJmOIuj4",
+          "scope": "The target covers the complete numbered Conjecture 1 of the specified first arXiv version for the single fixed point beginning with two zeros. The paper addresses other properties of that word separately.",
+          "source_statement": "Section 4, page 6, Conjecture 1 of the first arXiv version asserts mirror invariance of the language of all words occurring in the fixed point with prefix of two zeros. Page 5 specifies the substitution and recurrence."
+        },
+        "dependencies": "The frozen file imports Mathlib and states one proposition over natural indices and Boolean letters. Its mathematical meaning uses no unproved auxiliary proposition. The service and repository CI handle elaboration and proof verification.",
+        "domains": "The sequence domain and occurrence starts are natural numbers starting at zero. A finite word of any natural length is a function from the finite type of offsets below its length into the Boolean alphabet.",
+        "evidence": {
+          "audit_sha256": "5f06e5d24c726e58dfd54d8f29d76e16f5b20c46e1aeddb6dd32ea3c4933097a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd8b0115aa96a92bd428d25c99f578f282e0f1c177466e2ed48a68e6326a5552"
+        },
+        "nonvacuity": "The seed together with the remainder of an index upon division by three determines all later letters using strictly earlier positions. This constructs a unique sequence satisfying every recurrence. Every start and length gives a contiguous factor of this sequence.",
+        "preparer": "site-publication-4c9afa75650170335a7a9e64b714241ce810e4ea",
+        "reviewer": "site-review-F4WfB5XHR25KlpwCbqulLLn8KaDVtur-BpLvJmOIuj4",
+        "source_sha256": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e",
+        "target_digest": "9ce1e7275f0820704e9cf4d4bf9e8337a40fbca9f6c3974273455183bc1e7f30"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "4c9afa75650170335a7a9e64b714241ce810e4ea",
         "sha256": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ce1e7275f0820704e9cf4d4bf9e8337a40fbca9f6c3974273455183bc1e7f30"
     }
   }

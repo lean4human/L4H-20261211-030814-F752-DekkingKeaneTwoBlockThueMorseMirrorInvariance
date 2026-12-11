@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. Let $x=x^{(00)}$ be the one-sided binary fixed point beginning with $00$ of the substitution below from the first arXiv version. Starting at index zero, apply the rule to successive disjoint pairs and concatenate their images.",
+      "id": "fixed-point-domain-and-seed",
+      "lean_fragment": "∀ x : ℕ → Bool,\n    x 0 = false →\n    x 1 = false →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\kappa_{\\mathrm{TM}}(00)=001,\\qquad\n\\kappa_{\\mathrm{TM}}(01)=010,\\qquad\n\\kappa_{\\mathrm{TM}}(10)=101,\\qquad\n\\kappa_{\\mathrm{TM}}(11)=110.\n$$\n\nEquivalently, $x_0=x_1=0$ and the following recurrences hold for every $n\\in\\mathbb{N}$.\n\n$$\nx_{3n}=x_{2n},\\qquad\nx_{3n+1}=x_{2n+1},\\qquad\nx_{3n+2}=1-x_{2n+1}.\n$$",
+      "id": "substitution-and-recurrence",
+      "lean_fragment": "(∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = !(x (2 * n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite word $w$ of length $m$ occurs at index $i\\in\\mathbb{N}$ if $x_{i+k}=w_k$ for every $0\\le k<m$.",
+      "id": "finite-contiguous-factor",
+      "lean_fragment": "∀ (m : ℕ) (w : Fin m → Bool),\n      (∃ i : ℕ, ∀ k : Fin m, x (i + k.val) = w k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite binary word $w$ that occurs as a contiguous factor of $x^{(00)}$, its letterwise complement $\\overline{w}$, obtained by replacing each letter $a$ by $1-a$, also occurs as a factor of $x^{(00)}$.",
+      "id": "mirror-invariance",
+      "lean_fragment": "(∃ i : ℕ, ∀ k : Fin m, x (i + k.val) = w k) →\n      ∃ j : ℕ, ∀ k : Fin m, x (j + k.val) = !(w k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, writing $x=x^{(00)}$, for every length $m\\in\\mathbb{N}$ and every starting index $i\\in\\mathbb{N}$, there exists a starting index $j\\in\\mathbb{N}$ such that $x_{j+k}=1-x_{i+k}$ for every $0\\le k<m$.",
+      "id": "equivalent-index-form",
+      "lean_fragment": "∀ (m : ℕ) (w : Fin m → Bool),\n      (∃ i : ℕ, ∀ k : Fin m, x (i + k.val) = w k) →\n      ∃ j : ℕ, ∀ k : Fin m, x (j + k.val) = !(w k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c9afa75650170335a7a9e64b714241ce810e4ea",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the first-version substitution through the three index recurrences and the initial two zeros. It asks for a contiguous occurrence of the letterwise complement of every occurring finite word, of every length.",
+      "credit": "Michel Dekking and Mike Keane introduced the substitution and posed this as Conjecture 1 in Section 4 of the first arXiv version of Two-block substitutions and morphic words, dated 28 February 2022. Their illustration exhibits two complementary factors.",
+      "motivation": "The two-block Thue–Morse substitution gives an infinite binary word with intricate finite-factor behaviour. This conjecture asks whether exchanging the two letters preserves its entire factor language.",
+      "statement": "For every finite binary word $w$ that occurs as a contiguous factor of $x^{(00)}$, its letterwise complement $\\overline{w}$, obtained by replacing each letter $a$ by $1-a$, also occurs as a factor of $x^{(00)}$.\n\nEquivalently, writing $x=x^{(00)}$, for every length $m\\in\\mathbb{N}$ and every starting index $i\\in\\mathbb{N}$, there exists a starting index $j\\in\\mathbb{N}$ such that $x_{j+k}=1-x_{i+k}$ for every $0\\le k<m$.",
+      "title": "Dekking–Keane Conjecture 1 on mirror invariance of the two-block Thue–Morse language"
+    },
+    "zh": {
+      "contribution": "形式化命题用两个零作为初值，并用三个下标递推关系刻画论文第一版中的双块替换。对于任意长度及任意已经出现的有限词，要求将每个字母取补所得的有限词也连续出现。",
+      "credit": "Michel Dekking 与 Mike Keane 在二零二二年二月二十八日发布的《Two-block substitutions and morphic words》arXiv 第一版第四节第六页提出猜想一，并举出一对互补因子的出现作为说明。",
+      "motivation": "双块 Thue–Morse 替换产生的无穷二元词具有复杂的有限因子结构。猜想询问交换两个字母之后，该不动点的整个因子语言是否保持不变。",
+      "statement": "对每个在 $x^{(00)}$ 中作为连续因子出现的有限二元词 $w$，将每个字母 $a$ 换成 $1-a$ 所得的逐位补词 $\\overline{w}$ 也在 $x^{(00)}$ 中作为因子出现。\n\n等价地，记 $x=x^{(00)}$。对于每个长度 $m\\in\\mathbb{N}$ 和每个起始下标 $i\\in\\mathbb{N}$，存在起始下标 $j\\in\\mathbb{N}$，使得对每个 $0\\le k<m$ 都有 $x_{j+k}=1-x_{i+k}$。",
+      "title": "Dekking–Keane 关于双块 Thue–Morse 因子语言镜像不变性的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030814-F752-DekkingKeaneTwoBlockThueMorseMirrorInvariance",
+  "review_scope": {
+    "boundary_cases": "The first two recurrence equations at pair index zero agree with the seed, and the third determines the next letter. The empty word occurs trivially and is its own complement, so allowing length zero leaves the conjecture unchanged.",
+    "correspondence": {
+      "conclusion": "Every occurring finite word has a letterwise complemented word of the same length with a contiguous occurrence somewhere in the same sequence. The new occurrence may depend on the word.",
+      "correspondence": "Each recurrence is the corresponding output coordinate of the substitution table. Each finite-word index is a natural offset below the length. The occurrence quantifier expresses language membership and Boolean negation implements letter exchange. The universal original-start formulation follows by choosing the interval word and substituting its occurrence equalities.",
+      "definitions": "The alphabet is binary, encoded by Boolean values. The substitution takes consecutive pairs in the infinite word, and the language consists of all its finite contiguous factors. The mirror operation exchanges each letter with the other binary letter at the same position.",
+      "hypotheses": "The sequence is indexed by the nonnegative integers, starts with two zeros, and satisfies the three recurrences at every natural pair index. The finite word must occur in that sequence.",
+      "reviewer": "site-review-F4WfB5XHR25KlpwCbqulLLn8KaDVtur-BpLvJmOIuj4",
+      "scope": "The target covers the complete numbered Conjecture 1 of the specified first arXiv version for the single fixed point beginning with two zeros. The paper addresses other properties of that word separately.",
+      "source_statement": "Section 4, page 6, Conjecture 1 of the first arXiv version asserts mirror invariance of the language of all words occurring in the fixed point with prefix of two zeros. Page 5 specifies the substitution and recurrence."
+    },
+    "dependencies": "The frozen file imports Mathlib and states one proposition over natural indices and Boolean letters. Its mathematical meaning uses no unproved auxiliary proposition. The service and repository CI handle elaboration and proof verification.",
+    "domains": "The sequence domain and occurrence starts are natural numbers starting at zero. A finite word of any natural length is a function from the finite type of offsets below its length into the Boolean alphabet.",
+    "nonvacuity": "The seed together with the remainder of an index upon division by three determines all later letters using strictly earlier positions. This constructs a unique sequence satisfying every recurrence. Every start and length gives a contiguous factor of this sequence.",
+    "preparer": "site-publication-4c9afa75650170335a7a9e64b714241ce810e4ea",
+    "reviewer": "site-review-F4WfB5XHR25KlpwCbqulLLn8KaDVtur-BpLvJmOIuj4",
+    "source_sha256": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e",
+    "target_digest": "9ce1e7275f0820704e9cf4d4bf9e8337a40fbca9f6c3974273455183bc1e7f30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Dekking",
+      "Mike Keane"
+    ],
+    "locator": "First arXiv version, Section 4, page 6, Conjecture 1. The substitution and fixed point are specified on page 5.",
+    "path": "README.md",
+    "prior_credit": "Michel Dekking and Mike Keane formulated the conjecture and defined mirror invariance in the first arXiv version of their paper in 2022.",
+    "revision": "4c9afa75650170335a7a9e64b714241ce810e4ea",
+    "sha256": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e"
+  },
+  "source_digest": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e",
+  "sources": {
+    "README.md": {
+      "sha256": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Bool,\n    x 0 = false →\n    x 1 = false →\n    (∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = !(x (2 * n + 1))) →\n    ∀ (m : ℕ) (w : Fin m → Bool),\n      (∃ i : ℕ, ∀ k : Fin m, x (i + k.val) = w k) →\n      ∃ j : ℕ, ∀ k : Fin m, x (j + k.val) = !(w k)\n",
+    "state": "preparing",
+    "target_digest": "9ce1e7275f0820704e9cf4d4bf9e8337a40fbca9f6c3974273455183bc1e7f30"
+  },
+  "target_id": "proposition"
+}
