@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030814-F752-DekkingKeaneTwoBlockThueMorseMirrorInvariance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite binary word $w$ that occurs as a contiguous factor of $x^{(00)}$, its letterwise complement $\\overline{w}$, obtained by replacing each letter $a$ by $1-a$, also occurs as a factor of $x^{(00)}$.\n\nEquivalently, writing $x=x^{(00)}$, for every length $m\\in\\mathbb{N}$ and every starting index $i\\in\\mathbb{N}$, there exists a starting index $j\\in\\mathbb{N}$ such that $x_{j+k}=1-x_{i+k}$ for every $0\\le k<m$.",
+          "title": "Dekking–Keane Conjecture 1 on mirror invariance of the two-block Thue–Morse language",
+          "value": "The conjecture asks whether exchanging the two letters preserves the entire factor language of the fixed point that starts with two zeros."
+        },
+        "zh": {
+          "statement": "对每个在 $x^{(00)}$ 中作为连续因子出现的有限二元词 $w$，将每个字母 $a$ 换成 $1-a$ 所得的逐位补词 $\\overline{w}$ 也在 $x^{(00)}$ 中作为因子出现。\n\n等价地，记 $x=x^{(00)}$。对于每个长度 $m\\in\\mathbb{N}$ 和每个起始下标 $i\\in\\mathbb{N}$，存在起始下标 $j\\in\\mathbb{N}$，使得对每个 $0\\le k<m$ 都有 $x_{j+k}=1-x_{i+k}$。",
+          "title": "Dekking–Keane 关于双块 Thue–Morse 因子语言镜像不变性的猜想 1",
+          "value": "这个猜想考察交换两种字母后，以两个零开头的不动点的全部有限因子构成的语言是否保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Dekking",
+          "Mike Keane"
+        ],
+        "locator": "First arXiv version, Section 4, page 6, Conjecture 1. The substitution and fixed point are specified on page 5.",
+        "path": "README.md",
+        "prior_credit": "Michel Dekking and Mike Keane formulated the conjecture and defined mirror invariance in the first arXiv version of their paper in 2022.",
+        "revision": "4c9afa75650170335a7a9e64b714241ce810e4ea",
+        "sha256": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e"
+      },
+      "state": "preparing",
+      "target_digest": "9ce1e7275f0820704e9cf4d4bf9e8337a40fbca9f6c3974273455183bc1e7f30"
+    }
+  }
 }
