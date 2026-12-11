@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index convention begins at zero, and the first and second letters are at indices zero and one. Both seed equations apply.",
+      "clause": "fixed-point-domain-and-seed",
+      "conclusion": "The seed and binary domain determine the object whose full factor language is tested for closure under exchange of letters.",
+      "definitions": "False represents zero and true represents one, so the first two natural indices identify the fixed point with prefix of two zeros.",
+      "dependencies": "Natural numbers and Boolean values are supplied by Mathlib. The target directly expresses the seed and fixed point equations.",
+      "hypotheses": "Both seed conditions are explicit implications in the target. The subsequent recurrence restricts the domain to the specified fixed point.",
+      "nonvacuity": "The two initial values and the recurrence determine a word by increasing index. At every index at least two, the relevant predecessor is strictly smaller. This constructs a compatible word and proves uniqueness by induction.",
+      "quantifiers": "The sequence variable ranges over functions from all nonnegative integers to two Boolean values, subject to both seed equalities and the recurrence.",
+      "scope_and_credit": "Section 4 page 5 of the first arXiv version by Michel Dekking and Mike Keane specifies the fixed point with prefix of two zeros.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For pair index zero, the first two equations are identities and the third fixes the complement of the second seed letter. For all other pairs the relevant predecessors are strictly smaller than their output indices.",
+      "clause": "substitution-and-recurrence",
+      "conclusion": "The first two output letters copy the respective input letters and the third exchanges the second letter with the other binary letter.",
+      "definitions": "Each binary pair maps to a triple of its first letter, second letter and complement of its second letter. The four input pairs give exactly the four displayed images.",
+      "dependencies": "The equations use multiplication and addition on natural indices, Boolean equality and Boolean negation, expressed directly in the target.",
+      "hypotheses": "The pairs begin at zero and are consecutive and disjoint. Equality of the sequence and the concatenation of substituted triples yields the three equations.",
+      "nonvacuity": "Fix the initial letters and define every subsequent letter by its remainder case, with a strictly smaller predecessor. This yields a unique sequence satisfying all three relations.",
+      "quantifiers": "The recurrence premise quantifies over every natural number and conjoins three output equations, covering all indices by remainder upon division by three.",
+      "scope_and_credit": "The v1 paper displays the exact substitution table and the three corresponding recurrences in Section 4 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the finite index type is empty and the occurrence condition is automatic. At positive length every internal index is covered with no right endpoint of the infinite word.",
+      "clause": "finite-contiguous-factor",
+      "conclusion": "The occurrence condition captures membership in the language of finite contiguous factors, including those crossing substitution block boundaries.",
+      "definitions": "The finite index type carries precisely the zero-based offsets below the length. Its natural value added to the chosen start is the contiguous sequence position.",
+      "dependencies": "The formulation uses the finite type of offsets, the natural value projection and the Boolean sequence directly, without any auxiliary frequency theorem.",
+      "hypotheses": "An arbitrary finite word must satisfy the occurrence premise for one common starting index, which may be any natural number.",
+      "nonvacuity": "For every original start and length, restricting the sequence to that interval yields a word that occurs with that start as its witness.",
+      "quantifiers": "Every natural length and every Boolean-valued function on the corresponding finite index type are included. Occurrence means there exists one start with equality at every internal index.",
+      "scope_and_credit": "Page 6 of the first arXiv version defines the language as all words occurring in the designated fixed point. The Lean premise formalizes contiguous occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is its own complement and a start such as zero exists. At every positive length one witness must work at all internal positions.",
+      "clause": "mirror-invariance",
+      "conclusion": "At the new start every sequence letter is the Boolean negation of the corresponding original factor letter. Since letter exchange is an involution, closure is equivalent to invariance of the whole language.",
+      "definitions": "The paper replaces each binary letter by one minus that letter while keeping its position. Boolean negation realizes precisely this letterwise exchange.",
+      "dependencies": "The occurrence implications and Boolean complement directly express the conjecture, using no additional property of the substitution or its frequencies.",
+      "hypotheses": "The original word occurs in the sequence with the prescribed seed and recurrence. The occurrence premise allows an arbitrary start and word length.",
+      "nonvacuity": "The sequence exists by the decreasing-index construction. The source gives a concrete pair of complemented factors and the formal target asks for closure for every factor.",
+      "quantifiers": "For every finite binary word satisfying the occurrence premise, the conclusion gives one natural start for its complement and checks all internal indices.",
+      "scope_and_credit": "Conjecture 1 is posed by Michel Dekking and Mike Keane on page 6 of v1. The example immediately following it concerns a particular complementary pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length zero both versions allow any new start. For each positive length the finite indices correspond precisely to the bounded natural offsets.",
+      "clause": "equivalent-index-form",
+      "conclusion": "Substituting the original occurrence equalities into the complement occurrence equalities gives the index formulation. Conversely, its equalities ensure complement occurrence for the given word.",
+      "definitions": "For a prescribed length and start, choose the finite word of sequence letters from the interval. Each complemented letter is the other binary value.",
+      "dependencies": "This equivalence uses only the occurrence definition and Boolean representation of the binary alphabet. The recurrences select the same sequence for both forms.",
+      "hypotheses": "The chosen interval word occurs by definition. Conversely, the occurrence premise for an arbitrary finite word supplies the original start for the index formulation.",
+      "nonvacuity": "Every natural start and length in the given infinite sequence determines a finite word with that start as a witness, so the equivalent statement has the same substantive demand.",
+      "quantifiers": "The manuscript quantifies over every length and original start, gives a possibly dependent new start, and demands equality at every internal offset. Lean equivalently quantifies over length and word and uses two existential occurrence quantifiers.",
+      "scope_and_credit": "The equivalent index formulation expands the mirror invariance definition and covers the entire independently numbered Conjecture 1 on page 6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd8b0115aa96a92bd428d25c99f578f282e0f1c177466e2ed48a68e6326a5552",
+  "repository": "lean4human/L4H-20261211-030814-F752-DekkingKeaneTwoBlockThueMorseMirrorInvariance",
+  "reviewer_operation": "site-review-F4WfB5XHR25KlpwCbqulLLn8KaDVtur-BpLvJmOIuj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the first arXiv version by Michel Dekking and Mike Keane, dated 28 February 2022, Section 1 page 1 and Section 4 pages 5 and 6, with the frozen manuscript and the complete Lean proposition. The source defines the substitution on disjoint pairs, displays all four images, identifies the fixed point beginning with two zeros, specifies three recurrences, and defines mirror invariance as closure of all occurring finite words under letterwise complement. The frozen proposition includes the binary domain, seed, recurrence, all finite lengths and binary words, occurrence premise and the existential occurrence of the complemented word. The equivalent index formulation follows because every interval determines a word and every occurrence witnesses such an interval. The empty-word case is automatic. Conjecture 1 is a full independently numbered proposal. The fixed upstream frequency result establishes Conjecture 4 about a single-letter limit, leaving the general factor closure unresolved in the supplied evidence. All mathematical demands of Conjecture 1 are accounted for.",
+  "source_digest": "1207fcb008e70b6fdf9b59eb8475e231efd1bfc344ca1b27bdd2872c512daa9e",
+  "target_id": "proposition"
+}
